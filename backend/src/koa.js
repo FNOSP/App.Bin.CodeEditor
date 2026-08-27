@@ -19,9 +19,9 @@ const getData = (ctx) => {
       body: ctx.request.body || {},
       files: ctx.request.files
         ? Object.keys(ctx.request.files).reduce((obj, key) => {
-            obj[key] = fs.readFileSync(ctx.request.files[key].filepath)
-            return obj
-          }, {})
+          obj[key] = fs.readFileSync(ctx.request.files[key].filepath)
+          return obj
+        }, {})
         : {},
     }
   } else if (path.indexOf('/proxy') === 0) {

@@ -2,14 +2,19 @@
   "name": "code.editor.server",
   "scripts": {
     "dev": "node --watch src/koa.js",
-    "build": "pkg -t node18-linux-x64 ./src/cgi.js --output ../app/app/server/api",
-    "build:arm": "pkg -t node18-linux-arm64 ./src/cgi.js --output ../app/app/server/api"
+    "build": "pkg -t node18-linux-x64 ./src/cgi.js --output ../app/app/server/api && pkg -t node18-linux-x64 ./src/utils/term/daemon.js --output ../app/app/server/term-daemon",
+    "build:arm": "pkg -t node18-linux-arm64 ./src/cgi.js --output ../app/app/server/api && pkg -t node18-linux-arm64 ./src/utils/term/daemon.js --output ../app/app/server/term-daemon"
   },
-  "dependencies": {},
+  "dependencies": {
+    "node-pty": "^1.0.0"
+  },
   "devDependencies": {
     "@koa/cors": "^5.0.0",
     "koa": "^3.1.1",
     "koa-body": "^7.0.1",
     "pkg": "^5.8.1"
+  },
+  "pkg": {
+    "assets": ["node_modules/node-pty/build/Release/**/*"]
   }
 }

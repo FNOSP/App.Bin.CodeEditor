@@ -7,13 +7,14 @@
 <script lang="ts" setup>
 import { onMounted, onUnmounted, ref } from 'vue'
 
+const $props = withDefaults(defineProps<{ type?: 'x' | 'y' }>(), { type: 'x' })
 const $emit = defineEmits<{ move: [v: { x: number; y: number }] }>()
 
 const move = ref({ x: -1, y: -1 })
 
 const onDown = (e: MouseEvent) => {
   move.value = { x: e.clientX, y: e.clientY }
-  document.body.style.cursor = 'e-resize'
+  document.body.style.cursor = $props.type === 'y' ? 'n-resize' : 'e-resize'
 }
 
 const onMove = (e: MouseEvent) => {
